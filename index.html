@@ -18,4 +18,33 @@ section h2{text-align:center}article{background:#fff;border-radius:14px;overflow
 <section id="serv"><div class="w"><h2>Servicios</h2><div class="grid serv"><div><h3>Venta</h3><p>Publicación y acompañamiento hasta la firma.</p></div><div><h3>Compra</h3><p>Búsqueda según tu presupuesto y barrio.</p></div><div><h3>Alquiler</h3><p>Gestión para propietarios e inquilinos.</p></div></div></div></section>
 <section id="nos"><div class="w"><h2>Nosotros</h2><p>[COMPLETAR: quiénes son, zona y matrícula]</p></div></section>
 <section id="con" class="cta"><div class="w"><h2>¿Qué estás buscando?</h2><p>Contanos y te respondemos por WhatsApp.</p><a class="btn" href="https://wa.me/[COMPLETAR]?text=Hola%2C%20quiero%20consultar">Escribinos</a><p style="margin:24px 0 0">[COMPLETAR: email]</p></div></section>
-<footer class="w">ARmonia · [COMPLETAR: datos legales]</footer></body></html>
+<footer class="w">ARmonia · [COMPLETAR: datos legales]</footer><script>
+const SUPABASE_URL = "https://yuenciixvmkjarthwrof.supabase.co";
+const SUPABASE_KEY = "sb_publishable_g50FwJizp6Q9AnBXkpUmKg_5VQteNb6"; // solo sb_publishable_..., nunca sb_secret_
+(async () => {
+  if (!SUPABASE_KEY.startsWith("sb_publishable_")) return;
+  const grid = document.querySelector("#prop .grid");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  try {
+    const r = await fetch(SUPABASE_URL + "/rest/v1/propiedades?select=titulo,barrio,ambientes,m2,precio,moneda,foto_url&publicada=eq.true&order=creada.desc&limit=6", { headers: { apikey: SUPABASE_KEY } });
+    if (!r.ok) throw new Error("Supabase " + r.status);
+    const rows = await r.json();
+    if (!rows.length) { grid.replaceChildren(el("p", "", "Pronto publicaremos propiedades.")); return; }
+    grid.replaceChildren(...rows.map(p => {
+      const card = el("article"), pic = el("div", "pic"), info = el("div", "info");
+      pic.style.background = "#d9d6cf";
+      if (p.foto_url && p.foto_url.startsWith("https://")) { const i = el("img"); i.src = p.foto_url; i.alt = p.titulo; pic.append(i); }
+      info.append(
+        el("p", "price", p.precio == null ? "Consultar" : (p.moneda || "USD") + " " + Number(p.precio).toLocaleString("es-AR")),
+        el("h3", "", p.titulo),
+        el("p", "meta", [p.barrio, p.ambientes && p.ambientes + " amb.", p.m2 && p.m2 + " m²"].filter(Boolean).join(" · ")));
+      card.append(pic, info);
+      return card;
+    }));
+  } catch (err) {
+    console.warn(err);
+    grid.replaceChildren(el("p", "", "No pudimos cargar las propiedades."));
+  }
+})();
+</script>
+</body></html>
