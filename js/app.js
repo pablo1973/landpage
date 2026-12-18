@@ -24,7 +24,7 @@
       if (e.isIntersecting) document.querySelectorAll(".top .links a")
         .forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
     }), { rootMargin: "-45% 0px -50% 0px" });
-    ["inicio", "prop", "serv", "nos", "con"].forEach(id => { const s = document.getElementById(id); if (s) espia.observe(s); });
+    ["inicio", "venta", "alquiler", "serv", "nos", "con"].forEach(id => { const s = document.getElementById(id); if (s) espia.observe(s); });
 
     const aparecer = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); aparecer.unobserve(e.target); }

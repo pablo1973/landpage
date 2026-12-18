@@ -8,7 +8,8 @@ const CONTENIDO = {
 
   menu: [
     { texto: "Inicio",       href: "#inicio" },
-    { texto: "Propiedades",  href: "#prop"   },
+    { texto: "Venta",         href: "#venta"    },
+    { texto: "Alquiler",      href: "#alquiler" },
     { texto: "Servicios",    href: "#serv"   },
     { texto: "Nosotros",     href: "#nos"    },
     { texto: "Contacto",     href: "#con"    }
@@ -42,8 +43,11 @@ const CONTENIDO = {
   ],
 
   propiedades: {
-    eyebrow:         "Selección",
-    titulo:          "Propiedades seleccionadas",
+    /* una sección por tipo de operación */
+    secciones: {
+      venta:    { eyebrow: "Comprá",  titulo: "Propiedades en venta",    vacio: "Pronto publicaremos propiedades en venta." },
+      alquiler: { eyebrow: "Alquilá", titulo: "Propiedades en alquiler", vacio: "Pronto publicaremos propiedades en alquiler." }
+    },
     singular:        "propiedad",
     plural:          "propiedades",
     tipoDefecto:     "Propiedad",
@@ -54,6 +58,7 @@ const CONTENIDO = {
     verFotosVideo:   "Ver {n} fotos y video",
     vacio:           "Pronto publicaremos propiedades.",
     sinResultados:   "No encontramos propiedades para “{q}”. Probá con otro barrio o contanos qué buscás.",
+    sinResultadosSeccion: "Sin resultados en esta sección.",
     error:           "No pudimos cargar las propiedades. Intentá nuevamente en unos minutos.",
 
     /* etiquetas de las características (se muestran solo las que tengan dato) */

@@ -144,21 +144,31 @@ const Vista = (() => {
     return card;
   }
 
+  const SECCIONES = ["venta", "alquiler"];
+  const seccionDe = p => (norm(p.operacion).trim() === "alquiler" ? "alquiler" : "venta");
+
   function pintarPropiedades(todas, filtro) {
-    const t = CONTENIDO.propiedades, lista = document.getElementById("lista"), count = document.getElementById("count");
+    const t = CONTENIDO.propiedades;
     const f = norm(filtro).trim();
     const vistas = f ? todas.filter(p => norm([p.titulo, p.barrio, p.tipo, p.referencia, p.descripcion].join(" ")).includes(f)) : todas;
-    if (!vistas.length) {
-      lista.replaceChildren(el("p", "msg", f ? plantilla(t.sinResultados, { q: filtro.trim() }) : t.vacio));
-      count.textContent = "";
-      return;
-    }
-    lista.replaceChildren(...vistas.map(tarjeta));
-    count.textContent = vistas.length + " " + (vistas.length === 1 ? t.singular : t.plural);
+    const sinNada = f && !vistas.length;
+    SECCIONES.forEach(k => {
+      const lista = document.getElementById("lista-" + k), count = document.getElementById("count-" + k);
+      const mias = vistas.filter(p => seccionDe(p) === k);
+      if (!mias.length) {
+        const msg = sinNada ? (k === SECCIONES[0] ? plantilla(t.sinResultados, { q: filtro.trim() }) : "") : (f ? t.sinResultadosSeccion : t.secciones[k].vacio);
+        lista.replaceChildren(...(msg ? [el("p", "msg", msg)] : []));
+        count.textContent = "";
+        return;
+      }
+      lista.replaceChildren(...mias.map(tarjeta));
+      count.textContent = mias.length + " " + (mias.length === 1 ? t.singular : t.plural);
+    });
   }
 
   function pintarError() {
-    document.getElementById("lista").replaceChildren(el("p", "msg", CONTENIDO.propiedades.error));
+    SECCIONES.forEach((k, i) => document.getElementById("lista-" + k)
+      .replaceChildren(...(i ? [] : [el("p", "msg", CONTENIDO.propiedades.error)])));
   }
 
   function armarEstatico() {
