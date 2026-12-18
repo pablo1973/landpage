@@ -90,12 +90,36 @@ const Vista = (() => {
   }
 
   /* ---------- propiedades ---------- */
+  const tieneDato = x => x !== null && x !== undefined && x !== "";
+
+  function textoPrecio(p) {
+    const t = CONTENIDO.propiedades;
+    const op = tieneDato(p.operacion) ? String(p.operacion).toUpperCase() : "";
+    if (!tieneDato(p.precio)) return op ? op + " · " + t.precioConsultar : t.precioConsultar;
+    const n = Number(p.precio).toLocaleString("es-AR");
+    const monto = (p.moneda || "USD").toUpperCase() === "ARS" ? "$" + n : (p.moneda || "USD") + " " + n;
+    return op ? op + " " + monto : monto;
+  }
+
+  function caracteristicas(p) {
+    const t = CONTENIDO.propiedades, e = t.etiquetas, u = " " + t.unidadSuperficie;
+    const lista = [];
+    if (tieneDato(p.referencia))  lista.push(e.referencia + " " + p.referencia);
+    if (tieneDato(p.supCubierta)) lista.push(e.supCubierta + ": " + p.supCubierta + u);
+    if (tieneDato(p.ambientes))   lista.push(e.ambientes + ": " + p.ambientes);
+    if (tieneDato(p.supSemi))     lista.push(e.supSemi + ": " + p.supSemi + u);
+    if (tieneDato(p.supTotal))    lista.push(e.supTotal + ": " + p.supTotal + u);
+    else if (!tieneDato(p.supCubierta) && tieneDato(p.m2)) lista.push(e.m2 + ": " + p.m2 + u);
+    if (tieneDato(p.dormitorios)) lista.push(e.dormitorios + ": " + p.dormitorios);
+    if (tieneDato(p.banos))       lista.push(e.banos + ": " + p.banos);
+    return lista;
+  }
+
   function tarjeta(p) {
     const t = CONTENIDO.propiedades;
     const card = el("article", "card"), pic = el("div", "pic"), info = el("div", "info");
 
     if (p.foto) { const i = el("img"); i.src = p.foto; i.alt = p.titulo || ""; i.loading = "lazy"; pic.append(i); }
-
     if (p.fotos.length > 1 || p.video) {
       const ver = el("button", "ver", plantilla(p.video ? t.verFotosVideo : t.verFotos, { n: p.fotos.length }));
       ver.type = "button";
@@ -104,35 +128,37 @@ const Vista = (() => {
       pic.onclick = () => Galeria.abrir(p.titulo, p.fotos, p.video);
     }
 
-    const meta = [p.barrio, p.ambientes && p.ambientes + " " + t.ambientes, p.m2 && p.m2 + " m²"].filter(Boolean).join(" · ");
+    const lugar = [p.barrio, p.ciudad || t.ciudadDefecto].filter(Boolean).join(", ");
+    const sub = (p.tipo || t.tipoDefecto) + (lugar ? " en " + lugar : "");
+
     const btn = el("a", "btn dark sm", t.botonConsultar);
     aplicarHref(btn, CONTENIDO.mensajes.propiedad + (p.titulo || "") + (p.barrio ? " (" + p.barrio + ")" : ""));
 
-    info.append(
-      el("p", "price", p.precio == null ? t.precioConsultar : (p.moneda || "USD") + " " + Number(p.precio).toLocaleString("es-AR")),
-      el("h3", "", p.titulo),
-      el("p", "meta", meta),
-      btn);
+    info.append(el("p", "sub", sub), el("h3", "", p.titulo), el("p", "oferta", textoPrecio(p)));
+    if (tieneDato(p.descripcion)) info.append(el("p", "desc", p.descripcion));
+    const chips = caracteristicas(p);
+    if (chips.length) { const ul = el("ul", "chips"); chips.forEach(c => ul.append(el("li", "", c))); info.append(ul); }
+    info.append(btn);
+
     card.append(pic, info);
     return card;
   }
 
   function pintarPropiedades(todas, filtro) {
-    const t = CONTENIDO.propiedades, grid = document.getElementById("grid"), count = document.getElementById("count");
+    const t = CONTENIDO.propiedades, lista = document.getElementById("lista"), count = document.getElementById("count");
     const f = norm(filtro).trim();
-    const lista = f ? todas.filter(p => norm((p.titulo || "") + " " + (p.barrio || "")).includes(f)) : todas;
-    grid.classList.toggle("few", lista.length <= 2);
-    if (!lista.length) {
-      grid.replaceChildren(el("p", "msg", f ? plantilla(t.sinResultados, { q: filtro.trim() }) : t.vacio));
+    const vistas = f ? todas.filter(p => norm([p.titulo, p.barrio, p.tipo, p.referencia, p.descripcion].join(" ")).includes(f)) : todas;
+    if (!vistas.length) {
+      lista.replaceChildren(el("p", "msg", f ? plantilla(t.sinResultados, { q: filtro.trim() }) : t.vacio));
       count.textContent = "";
       return;
     }
-    grid.replaceChildren(...lista.map(tarjeta));
-    count.textContent = lista.length + " " + (lista.length === 1 ? t.singular : t.plural);
+    lista.replaceChildren(...vistas.map(tarjeta));
+    count.textContent = vistas.length + " " + (vistas.length === 1 ? t.singular : t.plural);
   }
 
   function pintarError() {
-    document.getElementById("grid").replaceChildren(el("p", "msg", CONTENIDO.propiedades.error));
+    document.getElementById("lista").replaceChildren(el("p", "msg", CONTENIDO.propiedades.error));
   }
 
   function armarEstatico() {

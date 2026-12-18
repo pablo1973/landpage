@@ -6,24 +6,36 @@
    CONFIG.datos.fuente.
 
    Forma de cada propiedad:
-   { titulo, barrio, ambientes, m2, precio, moneda,
-     foto, fotos[], video }
+   { titulo, tipo, operacion, barrio, ciudad, descripcion, referencia,
+     precio, moneda, ambientes, dormitorios, banos, m2,
+     supCubierta, supSemi, supTotal, foto, fotos[], video }
    ============================================================ */
 const Datos = (() => {
 
   const esHttps = u => typeof u === "string" && u.startsWith("https://");
 
   function normalizar(fila, col) {
+    const v = campo => fila[col[campo]];
     return {
-      titulo:    fila[col.titulo],
-      barrio:    fila[col.barrio],
-      ambientes: fila[col.ambientes],
-      m2:        fila[col.m2],
-      precio:    fila[col.precio],
-      moneda:    fila[col.moneda],
-      foto:      esHttps(fila[col.foto]) ? fila[col.foto] : "",
-      fotos:     (fila[col.fotos] || []).filter(esHttps),
-      video:     esHttps(fila[col.video]) ? fila[col.video] : ""
+      titulo:      v("titulo"),
+      tipo:        v("tipo"),
+      operacion:   v("operacion"),
+      barrio:      v("barrio"),
+      ciudad:      v("ciudad"),
+      descripcion: v("descripcion"),
+      referencia:  v("referencia"),
+      precio:      v("precio"),
+      moneda:      v("moneda"),
+      ambientes:   v("ambientes"),
+      dormitorios: v("dormitorios"),
+      banos:       v("banos"),
+      m2:          v("m2"),
+      supCubierta: v("supCubierta"),
+      supSemi:     v("supSemi"),
+      supTotal:    v("supTotal"),
+      foto:        esHttps(v("foto")) ? v("foto") : "",
+      fotos:       (v("fotos") || []).filter(esHttps),
+      video:       esHttps(v("video")) ? v("video") : ""
     };
   }
 
@@ -32,13 +44,9 @@ const Datos = (() => {
     async supabase(c) {
       if (!c.clave.startsWith("sb_publishable_")) throw new Error("Clave de Supabase inválida (usar solo sb_publishable_...)");
       const col = c.columnas;
-      const pedir = columnas =>
-        fetch(`${c.url}/rest/v1/${c.tabla}?select=${columnas.join(",")}&${c.filtro}&order=${c.orden}&limit=${c.limite}`,
-              { headers: { apikey: c.clave } });
-
-      const todas = Object.values(col);
-      let r = await pedir(todas);
-      if (!r.ok && col.video) r = await pedir(todas.filter(x => x !== col.video));   // tabla sin columna de video
+      /* select=* : trae las columnas que existan; las que falten quedan vacías y no se muestran */
+      const r = await fetch(`${c.url}/rest/v1/${c.tabla}?select=*&${c.filtro}&order=${c.orden}&limit=${c.limite}`,
+                            { headers: { apikey: c.clave } });
       if (!r.ok) throw new Error("Supabase " + r.status);
       return (await r.json()).map(f => normalizar(f, col));
     }

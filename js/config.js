@@ -24,17 +24,28 @@ const CONFIG = {
       orden:  "creada.desc",
       limite: 12,
 
-      /* campo del sitio  →  nombre de la columna en la base */
+      /* campo del sitio  →  nombre de la columna en la base.
+         Las columnas que no existan en tu tabla simplemente no se muestran. */
       columnas: {
-        titulo:    "titulo",
-        barrio:    "barrio",
-        ambientes: "ambientes",
-        m2:        "m2",
-        precio:    "precio",
-        moneda:    "moneda",
-        foto:      "foto_url",
-        fotos:     "fotos",
-        video:     "video_url"
+        titulo:       "titulo",
+        tipo:         "tipo",             // Departamento, Casa, PH...
+        operacion:    "operacion",        // Venta, Alquiler, Temporario
+        barrio:       "barrio",
+        ciudad:       "ciudad",
+        descripcion:  "descripcion",
+        referencia:   "referencia",
+        precio:       "precio",
+        moneda:       "moneda",           // USD o ARS
+        ambientes:    "ambientes",
+        dormitorios:  "dormitorios",
+        banos:        "banos",
+        m2:           "m2",
+        supCubierta:  "sup_cubierta",
+        supSemi:      "sup_semicubierta",
+        supTotal:     "sup_total",
+        foto:         "foto_url",
+        fotos:        "fotos",
+        video:        "video_url"
       }
     }
   },

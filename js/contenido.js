@@ -42,18 +42,32 @@ const CONTENIDO = {
   ],
 
   propiedades: {
-    eyebrow:       "Selección",
-    titulo:        "Propiedades seleccionadas",
-    singular:      "propiedad",
-    plural:        "propiedades",
+    eyebrow:         "Selección",
+    titulo:          "Propiedades seleccionadas",
+    singular:        "propiedad",
+    plural:          "propiedades",
+    tipoDefecto:     "Propiedad",
+    ciudadDefecto:   "Capital Federal",
     precioConsultar: "Precio a consultar",
     botonConsultar:  "Consultar",
-    ambientes:     "amb.",
-    verFotos:      "Ver {n} fotos",
-    verFotosVideo: "Ver {n} fotos y video",
-    vacio:         "Pronto publicaremos propiedades.",
-    sinResultados: "No encontramos propiedades para “{q}”. Probá con otro barrio o contanos qué buscás.",
-    error:         "No pudimos cargar las propiedades. Intentá nuevamente en unos minutos."
+    verFotos:        "Ver {n} fotos",
+    verFotosVideo:   "Ver {n} fotos y video",
+    vacio:           "Pronto publicaremos propiedades.",
+    sinResultados:   "No encontramos propiedades para “{q}”. Probá con otro barrio o contanos qué buscás.",
+    error:           "No pudimos cargar las propiedades. Intentá nuevamente en unos minutos.",
+
+    /* etiquetas de las características (se muestran solo las que tengan dato) */
+    etiquetas: {
+      referencia:  "Ref.",
+      supCubierta: "Superficie cubierta",
+      ambientes:   "Ambientes",
+      supSemi:     "Superficie semicubierta",
+      supTotal:    "Total construido",
+      dormitorios: "Dormitorios",
+      banos:       "Baños",
+      m2:          "Superficie"
+    },
+    unidadSuperficie: "m²"
   },
 
   servicios: {
