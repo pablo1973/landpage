@@ -36,7 +36,7 @@
 }
 
 .btn.dark {
-  background: var(--dark);
+  background: var(--btn-dark-bg);
   color: #fff;
 }
 

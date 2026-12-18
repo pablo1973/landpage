@@ -16,7 +16,7 @@
 
 .nos p {
   font-size: 1.15rem;
-  color: #33454b;
+  color: var(--soft);
 }
 
 @media(max-width:900px) {

@@ -2,7 +2,7 @@
 
 | Qué querés cambiar            | Dónde                                              |
 |-------------------------------|----------------------------------------------------|
-| Colores, medidas, tipografía  | `css/01-variables.css`                             |
+| Colores, medidas, tipografía (tema oscuro por defecto; claro con `<html data-tema="claro">`) | `css/01-variables.css` |
 | Diseño de una sección         | `css/NN-seccion.css` (un archivo por sección)      |
 | Textos del sitio              | `js/contenido.js`                                  |
 | WhatsApp, mail, datos legales | `js/config.js` → `contacto`                        |

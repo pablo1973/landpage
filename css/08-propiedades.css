@@ -21,14 +21,14 @@ article.card {
 
 article.card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 44px #071c2222;
+  box-shadow: var(--shadow-hover);
 }
 
 .pic {
   position: relative;
   min-height: 300px;
   overflow: hidden;
-  background: #d9d6cf;
+  background: var(--pic-bg);
 }
 
 .pic img {
@@ -94,7 +94,7 @@ article.card:hover .pic img {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
-  color: #33454b;
+  color: var(--soft);
 }
 
 .chips {
@@ -111,7 +111,7 @@ article.card:hover .pic img {
   border-radius: 6px;
   padding: 4px 10px;
   font-size: .8rem;
-  color: #33454b;
+  color: var(--soft);
 }
 
 .info .btn {
@@ -122,7 +122,7 @@ article.card:hover .pic img {
 .skel {
   height: 310px;
   border-radius: var(--r);
-  background: linear-gradient(100deg, #e9e5dc 30%, #f6f3ec 50%, #e9e5dc 70%);
+  background: linear-gradient(100deg, var(--skel-a) 30%, var(--skel-b) 50%, var(--skel-a) 70%);
   background-size: 200% 100%;
   animation: sk 1.4s infinite;
 }

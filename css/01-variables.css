@@ -1,21 +1,55 @@
 /* ============================================================
    VARIABLES (colores, medidas, tipografía)
    Una declaración por línea, en columna.
+
+   Tema OSCURO por defecto. Para usar el claro, agregar
+   data-tema="claro" a la etiqueta <html>.
    ============================================================ */
 
 :root {
+  color-scheme: dark;
+
+  /* ---- colores del tema oscuro ---- */
+  --bg: #0b1519;
+  --paper: #111e25;
+  --ink: #eef2f1;
+  --muted: #9db0b5;
+  --soft: #c3d0d3;
+  --line: #223640;
+  --pic-bg: #16262e;
+  --skel-a: #122028;
+  --skel-b: #1a2f39;
+  --btn-dark-bg: #1d3a46;
+  --shadow: 0 12px 34px #0007;
+  --shadow-hover: 0 20px 44px #000a;
+
+  /* ---- colores de marca (iguales en ambos temas) ---- */
+  --dark: #071c22;
+  --dark2: #0c2c35;
+  --acc: #f0b36a;
+  --acc-d: #f0b36a;
+  --on-acc: #071c22;
+
+  /* ---- medidas y tipografía ---- */
+  --r: 14px;
+  --sans: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+  --nav-h: 76px;
+}
+
+:root[data-tema="claro"] {
+  color-scheme: light;
+
   --bg: #f4f1ea;
   --paper: #fff;
   --ink: #0e1a1f;
   --muted: #5d6b70;
+  --soft: #33454b;
   --line: #e2ddd2;
-  --dark: #071c22;
-  --dark2: #0c2c35;
-  --acc: #f0b36a;
-  --acc-d: #a8741f;
-  --on-acc: #071c22;
-  --r: 14px;
-  --sans: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+  --pic-bg: #d9d6cf;
+  --skel-a: #e9e5dc;
+  --skel-b: #f6f3ec;
+  --btn-dark-bg: #071c22;
   --shadow: 0 12px 34px #071c2214;
-  --nav-h: 76px;
+  --shadow-hover: 0 20px 44px #071c2222;
+  --acc-d: #a8741f;
 }
