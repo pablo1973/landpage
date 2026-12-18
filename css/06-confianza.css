@@ -1,0 +1,45 @@
+/* ============================================================
+   FRANJA DE CONFIANZA
+   Una declaración por línea, en columna.
+   ============================================================ */
+
+.trust {
+  background: var(--dark2);
+  color: #fff;
+  padding: 26px 0;
+}
+
+.trust .w {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.trust div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trust svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: var(--acc);
+}
+
+.trust b {
+  display: block;
+  font-size: 1rem;
+}
+
+.trust span {
+  font-size: .88rem;
+  opacity: .72;
+}
+
+@media(max-width:900px) {
+  .trust .w {
+    grid-template-columns: 1fr;
+  }
+}

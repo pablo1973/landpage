@@ -1,0 +1,30 @@
+/* ============================================================
+   NOSOTROS
+   Una declaración por línea, en columna.
+   ============================================================ */
+
+.nos {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.nos h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+}
+
+.nos p {
+  font-size: 1.15rem;
+  color: #33454b;
+}
+
+@media(max-width:900px) {
+  .nos {
+    grid-template-columns: 1fr;
+  }
+
+  .nos {
+    gap: 20px;
+  }
+}

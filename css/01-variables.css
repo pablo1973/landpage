@@ -1,0 +1,21 @@
+/* ============================================================
+   VARIABLES (colores, medidas, tipografía)
+   Una declaración por línea, en columna.
+   ============================================================ */
+
+:root {
+  --bg: #f4f1ea;
+  --paper: #fff;
+  --ink: #0e1a1f;
+  --muted: #5d6b70;
+  --line: #e2ddd2;
+  --dark: #071c22;
+  --dark2: #0c2c35;
+  --acc: #f0b36a;
+  --acc-d: #a8741f;
+  --on-acc: #071c22;
+  --r: 14px;
+  --sans: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+  --shadow: 0 12px 34px #071c2214;
+  --nav-h: 76px;
+}

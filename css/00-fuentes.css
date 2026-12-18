@@ -1,0 +1,10 @@
+/* ============================================================
+   FUENTES
+   Una declaración por línea, en columna.
+   ============================================================ */
+
+@font-face {
+  font-family: Armonia;
+  src: url('../assets/fuentes/armonia.woff2') format('woff2');
+  font-display: swap;
+}

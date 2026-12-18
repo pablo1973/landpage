@@ -1,0 +1,37 @@
+/* ============================================================
+   PIE DE PÁGINA
+   Una declaración por línea, en columna.
+   ============================================================ */
+
+footer {
+  background: #04141a;
+  color: #ffffffb3;
+  padding: 44px 0 30px;
+  font-size: .9rem;
+}
+
+footer .w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer .links a {
+  font-size: .75rem;
+}
+
+footer .legal {
+  width: 100%;
+  border-top: 1px solid #ffffff1f;
+  padding-top: 20px;
+  margin-top: 6px;
+  font-size: .82rem;
+  opacity: .7;
+}
+
+footer .links {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}

@@ -1,0 +1,115 @@
+/* ============================================================
+   PROPIEDADES (tarjetas en columnas)
+   Una declaración por línea, en columna.
+   ============================================================ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.grid.few {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 380px));
+  justify-content: center;
+}
+
+article.card {
+  background: var(--paper);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+}
+
+article.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px #071c2222;
+}
+
+.pic {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #d9d6cf;
+}
+
+.pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+article.card:hover .pic img {
+  transform: scale(1.06);
+}
+
+.ver {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  background: #071c22d9;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 600 .82rem var(--sans);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.info {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.price {
+  color: var(--acc-d);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -.01em;
+}
+
+.info h3 {
+  font-size: 1.15rem;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.info .btn {
+  margin-top: 14px;
+  align-self: flex-start;
+}
+
+.skel {
+  height: 380px;
+  border-radius: var(--r);
+  background: linear-gradient(100deg, #e9e5dc 30%, #f6f3ec 50%, #e9e5dc 70%);
+  background-size: 200% 100%;
+  animation: sk 1.4s infinite;
+}
+
+@keyframes sk {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.msg {
+  grid-column: 1/-1;
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+}

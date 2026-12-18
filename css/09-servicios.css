@@ -1,0 +1,67 @@
+/* ============================================================
+   SERVICIOS
+   Una declaración por línea, en columna.
+   ============================================================ */
+
+#serv {
+  background: var(--paper);
+}
+
+.serv {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.serv a.s {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 32px;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+
+.serv a.s:hover {
+  transform: translateY(-5px);
+  border-color: var(--acc);
+  box-shadow: var(--shadow);
+}
+
+.ico {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--dark);
+  color: var(--acc);
+  display: grid;
+  place-items: center;
+}
+
+.ico svg {
+  width: 28px;
+  height: 28px;
+}
+
+.serv h3 {
+  font-size: 1.35rem;
+}
+
+.serv p {
+  color: var(--muted);
+}
+
+.serv .more {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--acc-d);
+}
+
+@media(max-width:900px) {
+  .serv {
+    grid-template-columns: 1fr;
+  }
+}
